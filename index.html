@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grazio Web</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f172a'/><text x='50' y='72' font-family='sans-serif' font-size='68' font-weight='bold' fill='%23ffffff' text-anchor='middle'>G</text><circle cx='76' cy='72' r='8' fill='%2338bdf8'/></svg>">
+    <style>
+        /* Reset e Configurações Gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: #1e293b;
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .recipiente {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Cabeçalho e Navegação */
+        .cabecalho {
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .barra-navegacao {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logotipo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .logotipo span {
+            color: #38bdf8;
+        }
+
+        .menu-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .menu-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .menu-links a:hover {
+            color: #ffffff;
+        }
+
+        .botao-menu {
+            background-color: #0284c7;
+            color: #ffffff !important;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .botao-menu:hover {
+            background-color: #0369a1;
+        }
+
+        /* Seção Principal (Destaque) */
+        .secao-destaque {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .selo-confianca {
+            display: inline-block;
+            background-color: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .titulo-principal {
+            font-size: 2.8rem;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            line-height: 1.2;
+        }
+
+        .subtitulo-principal {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            max-width: 650px;
+            margin: 0 auto 40px;
+        }
+
+        .grupo-botoes {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .botao-primario {
+            background-color: #0284c7;
+            color: #ffffff;
+            padding: 15px 32px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .botao-primario:hover {
+            background-color: #0369a1;
+        }
+
+        .botao-secundario {
+            background-color: transparent;
+            color: #ffffff;
+            padding: 15px 32px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 1px solid #475569;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+
+        .botao-secundario:hover {
+            border-color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Faixa de Credibilidade */
+        .faixa-numeros {
+            background-color: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 40px 0;
+        }
+
+        .grade-numeros {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .item-numero strong {
+            display: block;
+            font-size: 2rem;
+            color: #0f172a;
+        }
+
+        .item-numero span {
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Seções Padrão */
+        .secao {
+            padding: 80px 0;
+        }
+
+        .cabecalho-secao {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 60px;
+        }
+
+        .cabecalho-secao h2 {
+            font-size: 2.2rem;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .cabecalho-secao p {
+            color: #475569;
+            font-size: 1.05rem;
+        }
+
+        /* Grade de Serviços */
+        .grade-cartoes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .cartao-servico {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 35px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cartao-servico:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        .icone-servico {
+            width: 48px;
+            height: 48px;
+            background-color: #e0f2fe;
+            color: #0284c7;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .cartao-servico h3 {
+            font-size: 1.3rem;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .cartao-servico p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        /* Diferenciais / Processo */
+        .secao-diferenciais {
+            background-color: #f8fafc;
+        }
+
+        .grade-etapas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+
+        .etapa {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 4px solid #0284c7;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .numero-etapa {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #0284c7;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .etapa h3 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+
+        .etapa p {
+            font-size: 0.92rem;
+            color: #475569;
+        }
+
+        /* Seção de Contato */
+        .caixa-contato {
+            background-color: #0f172a;
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 60px 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .texto-contato h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .texto-contato p {
+            color: #cbd5e1;
+            margin-bottom: 25px;
+        }
+
+        .lista-vantagens {
+            list-style: none;
+            color: #e2e8f0;
+        }
+
+        .lista-vantagens li {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .formulario-orcamento {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            color: #1e293b;
+        }
+
+        .campo-formulario {
+            margin-bottom: 15px;
+        }
+
+        .campo-formulario label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        .campo-formulario input,
+        .campo-formulario textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .campo-formulario input:focus,
+        .campo-formulario textarea:focus {
+            outline: none;
+            border-color: #0284c7;
+        }
+
+        .botao-enviar {
+            width: 100%;
+            background-color: #16a34a; /* Verde WhatsApp profissional */
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .botao-enviar:hover {
+            background-color: #15803d;
+        }
+
+        /* Rodapé */
+        .rodape {
+            background-color: #090d16;
+            color: #94a3b8;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade para Celulares */
+        @media (max-width: 768px) {
+            .menu-links {
+                display: none;
+            }
+            .titulo-principal {
+                font-size: 2rem;
+            }
+            .caixa-contato {
+                padding: 35px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="cabecalho">
+        <div class="recipiente barra-navegacao">
+            <a href="#" class="logotipo">Grazio <span>Web</span></a>
+            <nav>
+                <ul class="menu-links">
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#processo">Como Trabalhamos</a></li>
+                    <li><a href="#diferenciais">Por que a Grazio</a></li>
+                    <li><a href="orcamento.html" class="botao-menu">Solicitar Orçamento</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Seção Principal -->
+    <section class="secao-destaque">
+        <div class="recipiente">
+            <span class="selo-confianca">Especialistas em Pequenas e Médias Empresas</span>
+            <h1 class="titulo-principal">Sites profissionais que geram autoridade e atraem clientes para o seu negócio</h1>
+            <p class="subtitulo-principal">Desenvolvemos páginas rápidas, seguras e sob medida para empresas que desejam se destacar no mercado com seriedade e presença digital sólida.</p>
+            <div class="grupo-botoes">
+                <a href="orcamento.html" class="botao-primario">Falar com um Especialista</a>
+                <a href="#servicos" class="botao-secundario">Conhecer Soluções</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faixa de Credibilidade -->
+    <div class="faixa-numeros">
+        <div class="recipiente grade-numeros">
+            <div class="item-numero">
+                <strong>100%</strong>
+                <span>Adaptado para Celulares</span>
+            </div>
+            <div class="item-numero">
+                <strong>Alta Velocidade</strong>
+                <span>Código Limpo e Otimizado</span>
+            </div>
+            <div class="item-numero">
+                <strong>Suporte Direto</strong>
+                <span>Atendimento Sem Burocracia</span>
+            </div>
+            <div class="item-numero">
+                <strong>Foco em Vendas</strong>
+                <span>Estrutura Pensada para Conversão</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seção de Serviços -->
+    <section id="servicos" class="secao">
+        <div class="recipiente">
+            <div class="cabecalho-secao">
+                <h2>Soluções Digitais Sob Medida</h2>
+                <p>Estruturamos a presença online da sua empresa com foco em credibilidade e facilidade de uso para os seus clientes.</p>
+            </div>
+
+            <div class="grade-cartoes">
+                <article class="cartao-servico">
+                    <div class="icone-servico">01</div>
+                    <h3>Sites Institucionais</h3>
+                    <p>Apresente sua empresa, história, equipe e serviços com um visual corporativo que transmite confiança imediata aos visitantes.</p>
+                </article>
+
+                <article class="cartao-servico">
+                    <div class="icone-servico">02</div>
+                    <h3>Páginas de Vendas (Landing Pages)</h3>
+                    <p>Páginas focadas em uma única ação: transformar visitantes em pedidos de orçamento ou contatos diretos no seu WhatsApp.</p>
+                </article>
+
+                <article class="cartao-servico">
+                    <div class="icone-servico">03</div>
+                    <h3>Manutenção e Otimização</h3>
+                    <p>Atualizamos sites antigos, melhoramos a velocidade de carregamento e garantimos que sua empresa apareça bem nas buscas do Google.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Processo de Trabalho -->
+    <section id="processo" class="secao secao-diferenciais">
+        <div class="recipiente">
+            <div class="cabecalho-secao">
+                <h2>Transparência em Cada Etapa</h2>
+                <p>Um processo claro e organizado para você acompanhar o nascimento do seu site sem complicações técnicas.</p>
+            </div>
+
+            <div class="grade-etapas">
+                <div class="etapa">
+                    <span class="numero-etapa">Passo 01</span>
+                    <h3>Diagnóstico do Negócio</h3>
+                    <p>Entendemos o seu público, seus concorrentes e os objetivos reais da sua empresa antes de escrever qualquer linha de código.</p>
+                </div>
+
+                <div class="etapa">
+                    <span class="numero-etapa">Passo 02</span>
+                    <h3>Estrutura e Design</h3>
+                    <p>Criamos um layout limpo, alinhado à identidade visual da sua marca, priorizando leitura fácil e navegação intuitiva.</p>
+                </div>
+
+                <div class="etapa">
+                    <span class="numero-etapa">Passo 03</span>
+                    <h3>Desenvolvimento</h3>
+                    <p>Construímos o site com código moderno, garantindo carregamento rápido tanto em computadores quanto em smartphones.</p>
+                </div>
+
+                <div class="etapa">
+                    <span class="numero-etapa">Passo 04</span>
+                    <h3>Entrega e Suporte</h3>
+                    <p>Publicamos o site no seu domínio oficial e orientamos você sobre como gerenciar seus contatos e atualizações.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Contato -->
+    <section id="contato" class="secao">
+        <div class="recipiente">
+            <div class="caixa-contato">
+                <div class="texto-contato">
+                    <h2>Pronto para profissionalizar a presença da sua empresa?</h2>
+                    <p>Preencha os dados ao lado para iniciar o atendimento direto no WhatsApp.</p>
+                    <ul class="lista-vantagens">
+                        <li>&#10003; Orçamento claro e sem taxas escondidas</li>
+                        <li>&#10003; Prazo de entrega definido em contrato</li>
+                        <li>&#10003; Integração direta com WhatsApp e redes sociais</li>
+                    </ul>
+                </div>
+
+                <!-- Adicionamos o id="formulario-whatsapp" aqui também -->
+                <form class="formulario-orcamento" id="formulario-whatsapp">
+                    <div class="campo-formulario">
+                        <label for="nome">Seu Nome</label>
+                        <input type="text" id="nome" name="nome" placeholder="Ex: Carlos Silva" required>
+                    </div>
+                    <div class="campo-formulario">
+                        <label for="empresa">Nome da Empresa</label>
+                        <input type="text" id="empresa" name="empresa" placeholder="Ex: Silva Contabilidade" required>
+                    </div>
+                    <div class="campo-formulario">
+                        <label for="whatsapp">Seu WhatsApp ou E-mail</label>
+                        <input type="text" id="whatsapp" name="whatsapp" placeholder="(00) 90000-0000" required>
+                    </div>
+                    <div class="campo-formulario">
+                        <label for="mensagem">O que você precisa?</label>
+                        <textarea id="mensagem" name="mensagem" rows="3" placeholder="Conte brevemente sobre o seu projeto..." required></textarea>
+                    </div>
+                    <button type="submit" class="botao-enviar">Enviar pelo WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="rodape">
+        <div class="recipiente">
+            <p>&copy; 2026 Grazio Web — Desenvolvimento Web Profissional. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Script para montar a mensagem e abrir o WhatsApp -->
+    <script>
+        document.getElementById('formulario-whatsapp').addEventListener('submit', function(evento) {
+            evento.preventDefault(); // Impede a página de recarregar
+
+            // TROQUE PELO SEU NÚMERO AQUI (Código do país + DDD + Número)
+            const seuNumero = "5545999294445";
+
+            // Pega o que o cliente digitou em cada campo
+            const nome = document.getElementById('nome').value;
+            const empresa = document.getElementById('empresa').value;
+            const contato = document.getElementById('whatsapp').value;
+            const mensagem = document.getElementById('mensagem').value;
+
+            // Monta o texto organizado
+            const textoFormatado = 
+                `Olá, *Grazio Web*! Gostaria de solicitar um orçamento (via Site).\n\n` +
+                `*Nome:* ${nome}\n` +
+                `*Empresa:* ${empresa}\n` +
+                `*Contato:* ${contato}\n` +
+                `*Projeto:* ${mensagem}`;
+
+            // Abre o WhatsApp com a mensagem pronta
+            const linkWhatsapp = `https://wa.me/${seuNumero}?text=${encodeURIComponent(textoFormatado)}`;
+            window.open(linkWhatsapp, '_blank');
+        });
+    </script>
+
+</body>
+</html>

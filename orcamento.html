@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Orçamento | Grazio Web</title>
+    <link rel="icon" href="logo2.png" type="img/logo2.png">
+    <style>
+        /* Reset e Configurações Gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            color: #1e293b;
+            background-color: #0f172a;
+            line-height: 1.6;
+        }
+
+        .recipiente {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Cabeçalho Simples */
+        .cabecalho-interno {
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .logotipo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .logotipo span {
+            color: #38bdf8;
+        }
+
+        /* Seção do Formulário Isolado */
+        .secao-formulario-isolado {
+            padding: 40px 0 80px 0;
+        }
+
+        .caixa-contato {
+            background-color: #0f172a;
+            color: #ffffff;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 40px;
+        }
+
+        .texto-topo-formulario {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .texto-topo-formulario h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .texto-topo-formulario p {
+            color: #cbd5e1;
+            font-size: 1rem;
+        }
+
+        .formulario-orcamento {
+            background-color: #ffffff;
+            padding: 35px;
+            border-radius: 8px;
+            color: #1e293b;
+        }
+
+        .campo-formulario {
+            margin-bottom: 20px;
+        }
+
+        .campo-formulario label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        .campo-formulario input,
+        .campo-formulario textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .campo-formulario input:focus,
+        .campo-formulario textarea:focus {
+            outline: none;
+            border-color: #0284c7;
+        }
+
+        .botao-enviar {
+            width: 100%;
+            background-color: #16a34a; /* Verde WhatsApp profissional */
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .botao-enviar:hover {
+            background-color: #15803d;
+        }
+
+        .link-voltar {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #38bdf8;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .link-voltar:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho com link para voltar -->
+    <header class="cabecalho-interno">
+        <div class="recipiente">
+            <a href="index.html" class="logotipo">Grazio <span>Web</span></a>
+        </div>
+    </header>
+
+    <!-- Conteúdo do Orçamento -->
+    <main class="secao-formulario-isolado">
+        <div class="recipiente">
+            <div class="caixa-contato">
+                <div class="texto-topo-formulario">
+                    <h1>Solicite sua Proposta</h1>
+                    <p>Preencha os campos abaixo para iniciar o atendimento direto no WhatsApp.</p>
+                </div>
+
+                <!-- Adicionamos o id="formulario-whatsapp" para o script identificar -->
+                <form class="formulario-orcamento" id="formulario-whatsapp">
+                    <div class="campo-formulario">
+                        <label for="nome">Seu Nome</label>
+                        <input type="text" id="nome" name="nome" placeholder="Ex: Carlos Silva" required>
+                    </div>
+                    <div class="campo-formulario">
+                        <label for="empresa">Nome da Empresa</label>
+                        <input type="text" id="empresa" name="empresa" placeholder="Ex: Silva Contabilidade" required>
+                    </div>
+                    <div class="campo-formulario">
+                        <label for="whatsapp">Seu WhatsApp ou E-mail</label>
+                        <input type="text" id="whatsapp" name="whatsapp" placeholder="(00) 90000-0000" required>
+                    </div>
+                    <div class="campo-formulario">
+                        <label for="mensagem">O que você precisa?</label>
+                        <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte brevemente sobre o seu projeto..." required></textarea>
+                    </div>
+                    <button type="submit" class="botao-enviar">Enviar pelo WhatsApp</button>
+                </form>
+
+                <a href="index.html" class="link-voltar">&larr; Voltar para a página inicial</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Script para montar a mensagem e abrir o WhatsApp -->
+    <script>
+        document.getElementById('formulario-whatsapp').addEventListener('submit', function(evento) {
+            evento.preventDefault(); // Impede a página de recarregar
+
+            const seuNumero = "554599087566";
+
+            // Pega o que o cliente digitou em cada campo
+            const nome = document.getElementById('nome').value;
+            const empresa = document.getElementById('empresa').value;
+            const contato = document.getElementById('whatsapp').value;
+            const mensagem = document.getElementById('mensagem').value;
+
+            // Monta o texto organizado com negrito (*) e quebras de linha (\n)
+            const textoFormatado = 
+                `Olá, *Grazio Web*! Gostaria de solicitar um orçamento.\n\n` +
+                `*Nome:* ${nome}\n` +
+                `*Empresa:* ${empresa}\n` +
+                `*Contato:* ${contato}\n` +
+                `*Projeto:* ${mensagem}`;
+
+            // Codifica o texto para formato de link da web e abre o WhatsApp
+            const linkWhatsapp = `https://wa.me/${seuNumero}?text=${encodeURIComponent(textoFormatado)}`;
+            window.open(linkWhatsapp, '_blank');
+        });
+    </script>
+
+</body>
+</html>
